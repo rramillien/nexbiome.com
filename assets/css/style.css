@@ -523,6 +523,12 @@ textarea {
   background: var(--white);
   color: var(--purple-dark);
   box-shadow: 0 0 0 1px rgba(102, 200, 236, 0.14), 0 14px 44px rgba(43, 43, 123, 0.09);
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+.skill:hover .skill-icon {
+  background-color: var(--purple-dark);
+  color: var(--white);
 }
 
 .skill-icon svg {
@@ -588,6 +594,11 @@ textarea {
   border-radius: 50%;
   background: var(--white);
   box-shadow: 0 12px 38px rgba(43, 43, 123, 0.08);
+  transition: background-color 0.5s ease-in-out;
+}
+
+.value:hover .value-circle {
+  background-color: var(--purple-dark);
 }
 
 .value-circle img {
