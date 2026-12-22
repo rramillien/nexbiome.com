@@ -919,7 +919,7 @@ textarea {
 }
 
 .footer-contact address {
-  margin-bottom: 20px;
+  margin-bottom: 4px;
   font-style: normal;
 }
 
@@ -951,23 +951,23 @@ textarea {
 .footer-social a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 2px;
-  border-radius: 3px;
-  color: #7a7a7a;
-  font-size: 15px;
-  line-height: 1.5;
+  gap: 12px;
+  padding: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 30px;
   transition: color 0.2s ease;
 }
 
 .footer-social a:hover {
-  color: #0077b5;
+  color: var(--purple);
 }
 
 .footer-social svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
+  color: var(--purple);
 }
 
 .footer-social span {
