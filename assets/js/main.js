@@ -148,6 +148,26 @@
     });
   }
 
+  /* ---------------- Legal notice language switch ---------------- */
+  var langButtons = Array.prototype.slice.call(
+    document.querySelectorAll("[data-lang-btn]")
+  );
+  if (langButtons.length) {
+    langButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var lang = button.getAttribute("data-lang-btn");
+        langButtons.forEach(function (other) {
+          var isActive = other === button;
+          other.classList.toggle("active", isActive);
+          other.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
+        document.querySelectorAll("[data-lang-panel]").forEach(function (panel) {
+          panel.hidden = panel.getAttribute("data-lang-panel") !== lang;
+        });
+      });
+    });
+  }
+
   /* ---------------- Contact form (mailto, no backend) ---------------- */
   var contactForm = document.getElementById("contact-form");
   if (contactForm) {

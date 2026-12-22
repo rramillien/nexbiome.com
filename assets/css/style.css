@@ -1044,6 +1044,38 @@ textarea {
   margin: 0 auto;
 }
 
+.legal-lang {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+.lang-btn {
+  padding: 9px 20px;
+  border: 1px solid var(--purple);
+  border-radius: 3px;
+  background: var(--white);
+  color: var(--purple);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn:hover {
+  background: #f3f2ff;
+}
+
+.lang-btn.active {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.legal-lang-panel[hidden] {
+  display: none;
+}
+
 .legal-content h2 {
   margin: 38px 0 14px;
   font-size: 22px;
