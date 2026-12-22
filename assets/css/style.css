@@ -1060,6 +1060,13 @@ textarea {
   color: var(--purple-dark);
 }
 
+.footer-cookie {
+  margin-left: 6px;
+  color: #a3a3a3;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 /* ---------------------------------------------------------------
    Legal notice page
    --------------------------------------------------------------- */
