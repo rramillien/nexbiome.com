@@ -2,6 +2,26 @@
 (function () {
   "use strict";
 
+  /* ---------------- Obfuscated e-mail addresses ---------------- */
+  var CONTACT_EMAIL = window.atob("Y29udGFjdEBuZXhiaW9tZS5jb20=");
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-eu][data-ed]"),
+    function (el) {
+      var email = "";
+      try {
+        email =
+          window.atob(el.getAttribute("data-eu")) +
+          "@" +
+          window.atob(el.getAttribute("data-ed"));
+      } catch (e) {
+        return;
+      }
+      if (!email) return;
+      if (el.tagName === "A") el.setAttribute("href", "mailto:" + email);
+      el.textContent = email;
+    }
+  );
+
   var header = document.querySelector(".site-header");
   var nav = document.getElementById("site-nav");
   var navToggle = document.querySelector(".nav-toggle");
@@ -198,11 +218,15 @@
       var status = document.getElementById("form-status");
       if (status) {
         status.textContent =
-          "Opening your email client… If nothing happens, please write to contact@nexbiome.com.";
+          "Opening your email client… If nothing happens, please write to " +
+          CONTACT_EMAIL +
+          ".";
       }
 
       window.location.href =
-        "mailto:contact@nexbiome.com?subject=" +
+        "mailto:" +
+        CONTACT_EMAIL +
+        "?subject=" +
         encodeURIComponent(mailSubject) +
         "&body=" +
         encodeURIComponent(mailBody);
