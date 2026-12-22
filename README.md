@@ -1,0 +1,50 @@
+# nexbiome.com
+
+Static website for **NexBiome Therapeutics** — <https://www.nexbiome.com>.
+
+The former WordPress site was converted into a lightweight, self-contained static site with no build step.
+
+## Highlights
+
+- **No cookies, no consent banner, no analytics, no trackers** (CookieYes, Google Analytics, reCAPTCHA and Google Maps embeds were removed).
+- **No third-party requests**: fonts, icons, images and the contact map are served locally.
+- **Self-hosted fonts** (Poppins, Roboto, Roboto Slab).
+- **Clean navigation**: working dropdown, mobile menu, anchor links, added Contact link, fixed phone link.
+- **Fixed pipeline table** so all 7 columns are visible (horizontally scrollable on small screens).
+- **Contact form** opens the visitor's email client and sends the message directly to `contact@nexbiome.com` (no backend, no stored data).
+- **Static cookie-free map** (OpenStreetMap tiles) with attribution and link to OpenStreetMap.
+- **Footer**: updated copyright (`© 2026 Nexbiome`) and cookie statement, agency credit and outdated privacy policy removed.
+
+## Structure
+
+```
+.
+├── index.html                  Home
+├── contact/index.html          Contact
+├── team/<slug>/index.html      12 team member pages
+├── 404.html                    Custom not-found page
+├── assets/
+│   ├── css/style.css
+│   ├── js/main.js
+│   ├── fonts/                  Self-hosted woff2 fonts
+│   └── images/                 Logo, photos, icons, static map
+├── robots.txt
+├── sitemap.xml
+└── CNAME                       Custom domain for GitHub Pages
+```
+
+## Local preview
+
+Serve the folder with any static HTTP server, for example:
+
+```bash
+npx serve .
+# or
+python -m http.server 8000
+```
+
+Then open <http://localhost:3000> (or <http://localhost:8000>).
+
+## Deploy
+
+The site is published from the `main` branch (GitHub Pages). The `CNAME` file points to `nexbiome.com`.

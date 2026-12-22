@@ -1,0 +1,191 @@
+/* NexBiome static website — minimal, cookie-free JavaScript */
+(function () {
+  "use strict";
+
+  var header = document.querySelector(".site-header");
+  var nav = document.getElementById("site-nav");
+  var navToggle = document.querySelector(".nav-toggle");
+  var dropdownToggles = Array.prototype.slice.call(
+    document.querySelectorAll(".dropdown-toggle")
+  );
+  var scrollTopButton = document.querySelector(".scroll-top");
+
+  /* ---------------- Mobile navigation ---------------- */
+  function closeNav() {
+    if (!nav || !navToggle) return;
+    nav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Open menu");
+    document.body.classList.remove("nav-open");
+  }
+
+  function openNav() {
+    if (!nav || !navToggle) return;
+    nav.classList.add("open");
+    navToggle.setAttribute("aria-expanded", "true");
+    navToggle.setAttribute("aria-label", "Close menu");
+    document.body.classList.add("nav-open");
+  }
+
+  if (nav && navToggle) {
+    navToggle.addEventListener("click", function () {
+      if (nav.classList.contains("open")) {
+        closeNav();
+      } else {
+        openNav();
+      }
+    });
+
+    nav.addEventListener("click", function (event) {
+      var link = event.target.closest("a");
+      if (!link) return;
+      closeNav();
+      dropdownToggles.forEach(function (button) {
+        button.setAttribute("aria-expanded", "false");
+        if (button.parentElement) button.parentElement.classList.remove("open");
+      });
+    });
+  }
+
+  /* ---------------- About dropdown ---------------- */
+  function closeDropdowns(except) {
+    dropdownToggles.forEach(function (button) {
+      if (button === except) return;
+      button.setAttribute("aria-expanded", "false");
+      if (button.parentElement) button.parentElement.classList.remove("open");
+    });
+  }
+
+  dropdownToggles.forEach(function (button) {
+    button.addEventListener("click", function (event) {
+      event.stopPropagation();
+      var isOpen = button.getAttribute("aria-expanded") === "true";
+      closeDropdowns(button);
+      button.setAttribute("aria-expanded", isOpen ? "false" : "true");
+      if (button.parentElement) {
+        button.parentElement.classList.toggle("open", !isOpen);
+      }
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".has-dropdown")) {
+      closeDropdowns();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    closeDropdowns();
+    closeNav();
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 991) {
+      closeNav();
+      closeDropdowns();
+    }
+  });
+
+  /* ---------------- Header shadow + scroll-to-top ---------------- */
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if (header) header.classList.toggle("scrolled", y > 8);
+    if (scrollTopButton) scrollTopButton.classList.toggle("visible", y > 300);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (scrollTopButton) {
+    scrollTopButton.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---------------- Scroll spy on the home page ---------------- */
+  var spySections = Array.prototype.slice.call(
+    document.querySelectorAll("[data-nav-spy]")
+  );
+  if (spySections.length && "IntersectionObserver" in window) {
+    var navLinks = Array.prototype.slice.call(
+      document.querySelectorAll(".nav-list > li > a")
+    );
+    var aboutToggle = document.querySelector(".nav-list .dropdown-toggle");
+
+    function setActive(id) {
+      navLinks.forEach(function (link) {
+        var target = link.getAttribute("data-section") || link.getAttribute("href");
+        if (!target) return;
+        if (target.charAt(0) === "#") target = target.slice(1);
+        link.classList.toggle("active", target === id);
+      });
+      if (aboutToggle) {
+        aboutToggle.classList.toggle(
+          "active",
+          id === "skills" || id === "values" || id === "faith"
+        );
+      }
+    }
+
+    var visible = {};
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          visible[entry.target.id] = entry.isIntersecting;
+        });
+        var current = null;
+        spySections.forEach(function (section) {
+          if (visible[section.id]) current = section.id;
+        });
+        if (current) setActive(current);
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+    );
+
+    spySections.forEach(function (section) {
+      observer.observe(section);
+    });
+  }
+
+  /* ---------------- Contact form (mailto, no backend) ---------------- */
+  var contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      var data = new FormData(contactForm);
+      var name = String(data.get("name") || "").trim();
+      var firstname = String(data.get("firstname") || "").trim();
+      var email = String(data.get("email") || "").trim();
+      var subject = String(data.get("subject") || "").trim();
+      var message = String(data.get("message") || "").trim();
+
+      var mailSubject = "[Website] " + subject;
+      var mailBody = [
+        "Name: " + name,
+        "Firstname: " + firstname,
+        "E-mail: " + email,
+        "",
+        message,
+      ].join("\r\n");
+
+      var status = document.getElementById("form-status");
+      if (status) {
+        status.textContent =
+          "Opening your email client… If nothing happens, please write to contact@nexbiome.com.";
+      }
+
+      window.location.href =
+        "mailto:contact@nexbiome.com?subject=" +
+        encodeURIComponent(mailSubject) +
+        "&body=" +
+        encodeURIComponent(mailBody);
+    });
+  }
+})();
