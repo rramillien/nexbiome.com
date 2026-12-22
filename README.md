@@ -13,7 +13,7 @@ The former WordPress site was converted into a lightweight, self-contained stati
 - **Fixed pipeline table** so all 7 columns are visible (horizontally scrollable on small screens).
 - **Contact form** opens the visitor's email client and sends the message directly to `contact@nexbiome.com` (no backend, no stored data).
 - **Static cookie-free map** (OpenStreetMap tiles) with attribution and link to OpenStreetMap.
-- **Footer**: updated copyright (`© 2026 Nexbiome`) and cookie statement, agency credit and outdated privacy policy removed.
+- **Footer**: updated copyright (`© 2026 Nexbiome`), cookie statement and link to the French legal notice (`mentions-legales/`); agency credit and outdated privacy policy removed.
 
 ## Structure
 
@@ -21,6 +21,7 @@ The former WordPress site was converted into a lightweight, self-contained stati
 .
 ├── index.html                  Home
 ├── contact/index.html          Contact
+├── mentions-legales/index.html Mentions légales
 ├── team/<slug>/index.html      12 team member pages
 ├── 404.html                    Custom not-found page
 ├── assets/
