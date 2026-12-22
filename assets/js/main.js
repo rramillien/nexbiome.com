@@ -188,6 +188,44 @@
     });
   }
 
+  /* ---------------- Interactive OpenStreetMap (Leaflet) ---------------- */
+  var mapElement = document.getElementById("osm-map");
+  if (mapElement && window.L) {
+    var nexbiomeCoords = [45.7591487, 3.1300515];
+    var osmMap = window.L.map(mapElement, {
+      center: nexbiomeCoords,
+      zoom: 16,
+      minZoom: 3,
+      maxZoom: 19,
+      scrollWheelZoom: true,
+      attributionControl: true,
+    });
+    window.L
+      .tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+      })
+      .addTo(osmMap);
+    var pinIcon = window.L.divIcon({
+      className: "map-pin-icon",
+      html: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12zm0-9.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg>',
+      iconSize: [40, 40],
+      iconAnchor: [20, 40],
+      popupAnchor: [0, -36],
+    });
+    window.L
+      .marker(nexbiomeCoords, {
+        icon: pinIcon,
+        title: "NexBiome Therapeutics",
+        alt: "NexBiome Therapeutics — 22 Allée Alan Turing, 63000 Clermont-Ferrand",
+      })
+      .addTo(osmMap)
+      .bindPopup(
+        "<strong>NexBiome Therapeutics</strong><br>22 Allée Alan Turing<br>63000 Clermont-Ferrand"
+      );
+  }
+
   /* ---------------- Contact form (mailto, no backend) ---------------- */
   var contactForm = document.getElementById("contact-form");
   if (contactForm) {
