@@ -30,7 +30,7 @@ The former WordPress site was converted into a lightweight, self-contained stati
 │   └── images/                 Logo, photos, icons, static map
 ├── robots.txt
 ├── sitemap.xml
-└── CNAME                       Custom domain for GitHub Pages
+└── favicon.ico
 ```
 
 ## Local preview
@@ -47,4 +47,8 @@ Then open <http://localhost:3000> (or <http://localhost:8000>).
 
 ## Deploy
 
-The site is published from the `main` branch (GitHub Pages). The `CNAME` file points to `nexbiome.com`.
+The site is published from the `main` branch with **GitHub Pages**:
+
+<https://rramillien.github.io/nexbiome.com/>
+
+To use the custom domain `nexbiome.com`, add it in the repository's Pages settings (a `CNAME` file will be created) and point the OVH DNS zone to GitHub Pages (see GitHub's documentation).
